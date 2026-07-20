@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--font-sans: var(--font-plus-jakarta-sans);
+	--font-mono: var(--font-jetbrains-mono);
+	--font-heading: var(--font-plus-jakarta-sans);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-error: var(--error);
+	--color-info: var(--info);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-body: var(--text-secondary); /* body copy — replaces hardcoded text-slate-600 */
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+
+	--background-hero:
+		radial-gradient(50% 50% at 78% 30%, rgba(249, 115, 22, 0.22) 0%, transparent 60%),
+		radial-gradient(50% 50% at 12% 90%, rgba(30, 41, 59, 0.9) 0%, transparent 70%),
+		linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #162338 100%);
+}
+
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.208 0.04 265.76);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.208 0.04 265.76);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.705 0.187 47.6);
+	--primary-foreground: oklch(1 0 0);
+	--secondary: oklch(0.96 0.008 253.95);
+	--secondary-foreground: oklch(0.208 0.04 265.76);
+	--muted: oklch(0.984 0.003 248.23);
+	--muted-foreground: oklch(0.711 0.035 256.8);
+	--accent: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.931 0.003 264.51);
+	--input: oklch(0.931 0.003 264.51);
+	--ring: oklch(0.705 0.187 47.6);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--radius: 0.625rem;
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-primary: oklch(0.627 0.194 149.214);
+	--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
+	--sidebar-accent: oklch(0.97 0 0);
+	--sidebar-accent-foreground: oklch(0.205 0 0);
+	--sidebar-border: oklch(0.922 0 0);
+	--sidebar-ring: oklch(0.708 0 0);
+	--text-primary: oklch(0.208 0.04 265.76);
+	--text-secondary: oklch(0.446 0.037 257.29);
+	--text-tertiary: oklch(0.711 0.035 256.8);
+	--success: oklch(0.696 0.149 162.51);
+	--warning: oklch(0.651 0.134 88.6); /* gold #B28900 — distinct from primary orange */
+	--error: oklch(0.577 0.245 27.325);
+	--info: oklch(0.459 0.115 258.2); /* steel blue #2B5797 */
+}
+
+.dark {
+	--background: oklch(0.145 0 0);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.448 0.119 151.328);
+	--primary-foreground: oklch(0.982 0.018 155.826);
+	--secondary: oklch(0.274 0.006 286.033);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.269 0 0);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--sidebar: oklch(0.205 0 0);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.723 0.219 149.579);
+	--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
+	--sidebar-accent: oklch(0.269 0 0);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.556 0 0);
+}
+
+:root {
+	/* Units values */
+	--header-height: 77px;
+
+	/* Backgrounds */
+	--gradient-hero:
+		radial-gradient(50% 50% at 78% 30%, rgba(249, 115, 22, 0.22) 0%, transparent 60%),
+		radial-gradient(50% 50% at 12% 90%, rgba(30, 41, 59, 0.9) 0%, transparent 70%),
+		linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #162338 100%);
+
+	/* SHADOW */
+	--shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+@theme inline {
+	--background-image-hero: var(--gradient-hero);
+
+	--shadow-soft: var(--shadow-soft);
+
+	--animate-float: float 6s ease-in-out infinite;
+	--animate-pulse-glow: pulse-glow 4s ease-in-out infinite alternate;
+}
+
+/* Fluid marketing type scale — clamps interpolate between 390px and 1280px viewports */
+@theme {
+	/* Hero H1 — 34px → 48px */
+	--text-display: clamp(2.125rem, 1.75rem + 1.575vw, 3rem);
+	--text-display--line-height: 1.08;
+	--text-display--letter-spacing: -0.025em;
+	--text-display--font-weight: 800;
+
+	/*Section H2 - 40px → 52px */
+	--text-display-lg: clamp(2.25rem, 1.85rem + 1.8vw, 3.25rem);
+	--text-display-lg--line-height: 1.1;
+	--text-display-lg--letter-spacing: -0.025em;
+	--text-display-lg--font-weight: 800;
+
+	/* Section H2 — 26px → 34px */
+	--text-headline: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+	--text-headline--line-height: 1.15;
+	--text-headline--letter-spacing: -0.02em;
+	--text-headline--font-weight: 700;
+
+	/* In-section H3 — 20px → 24px */
+	--text-subheading: clamp(1.25rem, 1.14rem + 0.45vw, 1.5rem);
+	--text-subheading--line-height: 1.25;
+	--text-subheading--letter-spacing: -0.015em;
+	--text-subheading--font-weight: 700;
+
+	/* Card/step titles — 18px → 20px */
+	--text-title: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+	--text-title--line-height: 1.4;
+	--text-title--letter-spacing: -0.01em;
+	--text-title--font-weight: 700;
+
+	/* Lead/intro paragraphs — 17px → 18px */
+	--text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+	--text-lead--line-height: 1.6;
+
+	/* Stat numbers — 28px → 40px */
+	--text-stat: clamp(1.75rem, 1.42rem + 1.35vw, 2.5rem);
+	--text-stat--line-height: 1;
+	--text-stat--letter-spacing: -0.02em;
+	--text-stat--font-weight: 800;
+
+	/* Vertical section rhythm — height-aware: 768px-tall laptop ≈51px, 1080p ≈63px */
+	--spacing-section: clamp(2.75rem, 4svh + 1.25rem, 4.5rem);
+
+	/* Single marketing container width */
+	--container-page: 75rem;
+}
+
+@keyframes float {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-15px) rotate(1deg);
+	}
+}
+
+@keyframes pulse-glow {
+	0% {
+		transform: scale(1);
+		opacity: 0.6;
+	}
+	100% {
+		transform: scale(1.25);
+		opacity: 0.25;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+		font-family: var(--font-plus-jakarta-sans), sans-serif;
+	}
+	html {
+		@apply font-sans;
+	}
+}
+
+/*
+ * Legal documents fetched from Termly (/privacy, /terms, /cookie-policy).
+ * The HTML arrives with Termly's own <style> blocks, inline styles, and <h1>
+ * stripped (see src/module/legal/lib/termly.ts), so the site theme is applied
+ * here via element selectors. `data-custom-class` hooks are Termly's semantic
+ * markers preserved by the sanitizer.
+ */
+@layer components {
+	.termly-content {
+		@apply text-body max-w-4xl text-base leading-relaxed break-words;
+	}
+	.termly-content [data-custom-class="subtitle"] {
+		@apply text-muted-foreground;
+	}
+	.termly-content h2 {
+		@apply text-subheading text-foreground mt-10 mb-3;
+	}
+	.termly-content h3 {
+		@apply text-title text-foreground mt-8 mb-2;
+	}
+	.termly-content h4 {
+		@apply text-foreground mt-6 mb-2 font-semibold;
+	}
+	.termly-content ul,
+	.termly-content ol {
+		@apply my-3 pl-6;
+	}
+	.termly-content ul {
+		@apply list-disc;
+	}
+	.termly-content ol {
+		@apply list-decimal;
+	}
+	.termly-content li {
+		@apply my-1.5;
+	}
+	.termly-content a {
+		@apply text-primary underline underline-offset-4 hover:opacity-80;
+	}
+	.termly-content table {
+		@apply my-4 block w-full max-w-full border-collapse overflow-x-auto text-left;
+	}
+	.termly-content th,
+	.termly-content td {
+		@apply border-border border px-3 py-2 align-top;
+	}
+}
+
+@utility scrollbar-hide {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+/*
+ * Pins a page header just below the sticky portal navbar. The negative top
+ * margin + matching padding let the header's background bleed over the
+ * layout's `py-8` gap while the resting layout stays unchanged, so scrolled
+ * content never shows through between the navbar and the pinned header.
+ * The bleed must match the page background: admin/sales-rep layouts are
+ * `bg-muted` (the default); layouts on another surface set `--fix-header-bg`
+ * (the physician layout maps it to `--color-background`).
+ */
+@utility fix-header {
+	@apply border-border sticky top-(--header-height) z-10 -mt-8 border-b pt-8 pb-6;
+	background-color: var(--fix-header-bg, var(--color-muted));
+}
+
+/*
+ * Chrome forces `color: black !important` on autofilled fields, so `currentColor`
+ * resolves to black even on dark surfaces. Fields on dark backgrounds set
+ * `--autofill-foreground` (e.g. via `[--autofill-foreground:var(--color-white)]`)
+ * to keep autofilled text readable; everything else falls back to the theme foreground.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+	-webkit-box-shadow: 0 0 0 1000px transparent inset;
+	-webkit-text-fill-color: var(--autofill-foreground, var(--foreground));
+	caret-color: var(--autofill-foreground, var(--foreground));
+	transition: background-color 9999s ease-in-out 0s;
+}
